@@ -23,7 +23,7 @@ jobs:
         run: |
           FILE=$(find ~/.pub-cache -name "PlayerImplemExoPlayer.kt" | head -n 1)
           if [ -f "$FILE" ]; then
-            sed -i '75s/\([a-zA-Z0-9_.]*Uri\)/\1!!/' "$FILE"
+            sed -i 's/Uri.parse(\([^)]*\))/Uri.parse(\1)!!/g' "$FILE"
           fi
       - name: Create dummy google-services.json
         run: |
