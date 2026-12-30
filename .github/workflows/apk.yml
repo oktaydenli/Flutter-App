@@ -19,6 +19,12 @@ jobs:
           flutter-version: '1.22.6'
           channel: 'stable'
       - run: flutter pub get
+      - name: Fix assets_audio_player Uri error
+        run: |
+          FILE=$(find ~/.pub-cache -name "PlayerImplemExoPlayer.kt" | head -n 1)
+          if [ -f "$FILE" ]; then
+            sed -i '75s/\([a-zA-Z0-9_.]*Uri\)/\1!!/' "$FILE"
+          fi
       - name: Create dummy google-services.json
         run: |
           PKG_NAME=$(grep -oP 'applicationId\s+["\x27]\K[^"\x27]+' android/app/build.gradle | head -1)
