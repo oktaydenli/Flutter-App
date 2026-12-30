@@ -15,9 +15,9 @@ jobs:
           distribution: 'temurin'
           java-version: '11'
       - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '2.2.3'
-          channel: 'stable'
+  with:
+    flutter-version: '1.22.6'
+    channel: 'stable'
       - run: flutter pub get
       - run: flutter build apk --release --no-sound-null-safety
       - uses: actions/upload-artifact@v4
