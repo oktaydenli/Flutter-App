@@ -19,6 +19,42 @@ jobs:
           flutter-version: '1.22.6'
           channel: 'stable'
       - run: flutter pub get
+      - name: Create dummy google-services.json
+        run: |
+          PKG_NAME=$(grep -oP 'applicationId\s+["\x27]\K[^"\x27]+' android/app/build.gradle | head -1)
+          PKG_NAME=${PKG_NAME:-com.example.my_project_name}
+          cat << EOF > android/app/google-services.json
+          {
+            "project_info": {
+              "project_number": "123456789012",
+              "firebase_url": "https://firebaseio.com",
+              "project_id": "dummy-project",
+              "storage_bucket": "https://appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:123456789012:android:1234567890abcdef",
+                  "android_client_info": {
+                    "package_name": "$PKG_NAME"
+                  }
+                },
+                "oauth_client": [],
+                "api_key": [
+                  {
+                    "current_key": "AIzaSyDummyKeyForBuildOnly123456789"
+                  }
+                ],
+                "services": {
+                  "appinvite_service": {
+                    "other_platform_oauth_client": []
+                  }
+                }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
